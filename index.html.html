@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lembar Kerja Digital Interaktif — Mitigasi Longsor Jalur Erek-Erek Ijen</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f4c81;
+      --primary-light: #e0f2fe;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c81 100%);
+      color: #fff;
+      padding: 24px 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover { background: #047857; }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.22); }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-danger-outline:hover { background: var(--danger-soft); }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Info Banner */
+    .autosave-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--primary-light);
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 18px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .card-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .pill-control {
+      background: var(--accent-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Identitas Grid */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: var(--surface-alt);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Responsive Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      background: #0f4c81;
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+      padding: 11px 8px;
+      border: 1px solid #1e6091;
+      vertical-align: middle;
+    }
+
+    tbody td {
+      padding: 8px 7px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    td.fixed-cell {
+      font-weight: 600;
+      color: #1e293b;
+      background: #f1f5f9;
+      text-align: left;
+      padding-left: 10px;
+    }
+
+    td.fixed-center {
+      font-weight: 600;
+      color: #1e293b;
+      background: #f1f5f9;
+    }
+
+    table input, table select {
+      width: 100%;
+      min-width: 72px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      text-align: center;
+      background: #fff;
+    }
+
+    table input:focus, table select:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    select.status-select.aman {
+      background: var(--success-soft);
+      color: #065f46;
+      font-weight: 700;
+      border-color: #6ee7b7;
+    }
+
+    select.status-select.longsor {
+      background: var(--danger-soft);
+      color: #991b1b;
+      font-weight: 700;
+      border-color: #fca5a5;
+    }
+
+    /* Analysis Questions */
+    .question-box {
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .question-box label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .question-box textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+      background: #fff;
+    }
+
+    /* Bottom Action Footer */
+    .submit-panel {
+      background: #fff;
+      border: 2px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .progress-info {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-bar-bg {
+      width: 240px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Print Styles (Clean PDF Report) */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+        font-size: 11pt;
+      }
+      header {
+        background: #0f4c81 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 14px;
+      }
+      .header-actions, .autosave-bar, .tabs, .submit-panel, .no-print {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        page-break-inside: avoid;
+        margin-bottom: 14px;
+        padding: 14px;
+      }
+      table {
+        min-width: 100%;
+        font-size: 8.5pt;
+      }
+      table input, table select, .form-group input, .question-box textarea {
+        border: none;
+        background: transparent;
+        padding: 2px;
+        font-weight: 600;
+      }
+      thead th {
+        background: #0f4c81 !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <span class="badge">E-LKPD FISIKA FASE F • PENDEKATAN TPACK</span>
+        <h1>Lembar Pengamatan Digital: Mitigasi Longsor Jalur Erek-Erek Ijen</h1>
+        <p>Isi data berdasarkan hasil simulasi pada Virtual Lab Hukum Newton pada Bidang Miring</p>
+      </div>
+      <div class="header-actions no-print">
+        <button class="btn btn-success" onclick="exportToCSV()">📊 Unduh Excel/CSV</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <button class="btn btn-outline" onclick="resetForm()">↺ Reset Isian</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="autosave-bar no-print">
+      <span>💾 <strong>Penyimpanan Otomatis Aktif:</strong> Semua data yang diketik tersimpan otomatis di peramban (browser) perangkat Anda.</span>
+      <span id="save-status">Status: Tersimpan</span>
+    </div>
+
+    <!-- Identitas Kelompok -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Identitas Kelompok</h2>
+          <p class="card-subtitle">Lengkapi identitas kelompok sebelum memulai pengambilan data eksperimen.</p>
+        </div>
+      </div>
+      <div class="identity-grid">
+        <div class="form-group">
+          <label for="kelompok">Nama Kelompok</label>
+          <input type="text" id="kelompok" data-save="kelompok" placeholder="Contoh: Kelompok 1 (Ijen)" />
+        </div>
+        <div class="form-group">
+          <label for="kelas">Kelas</label>
+          <input type="text" id="kelas" data-save="kelas" placeholder="Contoh: XI MIPA 2" />
+        </div>
+        <div class="form-group">
+          <label for="anggota1">Ketua Kelompok</label>
+          <input type="text" id="anggota1" data-save="anggota1" placeholder="Nama lengkap ketua" />
+        </div>
+        <div class="form-group">
+          <label for="anggota2">Anggota Kelompok</label>
+          <input type="text" id="anggota2" data-save="anggota2" placeholder="Nama anggota 2, 3, 4" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Navigasi -->
+    <div class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('tab1', this)">1. Tabel Percobaan 1 (Sudut & Permukaan)</button>
+      <button class="tab-btn" onclick="switchTab('tab2', this)">2. Tabel Percobaan 2 (Massa & Bahaya)</button>
+      <button class="tab-btn" onclick="switchTab('tab3', this)">3. Tabel Percobaan 3 (Jarak & Mitigasi)</button>
+      <button class="tab-btn" onclick="switchTab('tab4', this)">4. Analisis & Kesimpulan</button>
+    </div>
+
+    <!-- TAB 1: PERCOBAAN 1 -->
+    <section id="tab1" class="card tab-panel active">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Percobaan 1: Pengaruh Sudut Kemiringan (&theta;) & Kondisi Permukaan</h2>
+          <p class="card-subtitle">Atur parameter pada Lab Maya sesuai tabel, lalu amati apakah lereng bertahan diam atau mengalami longsor.</p>
+        </div>
+        <div class="pill-control">Variabel Kontrol: m = 500 kg | s = 30 m | v₀ = 0 m/s | g = 9,8 m/s²</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">No</th>
+              <th>Kondisi Permukaan Lereng</th>
+              <th>Koef. Gesek (&mu;)</th>
+              <th>Sudut (&theta;)</th>
+              <th>Gaya Penarik<br>wₓ = w sin&theta; (N)</th>
+              <th>Gesek Maks.<br>fₘₐₖₛ = &mu;N (N)</th>
+              <th>Status Lereng</th>
+              <th>Percepatan<br>a (m/s²)</th>
+              <th>Waktu Tiba<br>t (s)</th>
+              <th>Kecepatan Akhir<br>vₜ (m/s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fixed-center">1</td>
+              <td class="fixed-cell">Licin (Tanpa Gesekan)</td>
+              <td class="fixed-center">0,00</td>
+              <td class="fixed-center">30°</td>
+              <td><input type="text" data-save="p1_r1_wx" placeholder="... N" /></td>
+              <td><input type="text" data-save="p1_r1_f" placeholder="... N" /></td>
+              <td>
+                <select class="status-select" data-save="p1_r1_st" onchange="styleStatus(this)">
+                  <option value="">-- Pilih --</option>
+                  <option value="Aman">Aman</option>
+                  <option value="Longsor">Longsor</option>
+                </select>
+              </td>
+              <td><input type="text" data-save="p1_r1_a" placeholder="m/s²" /></td>
+              <td><input type="text" data-save="p1_r1_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p1_r1_v" placeholder="m/s" /></td>
+            </tr>
+            <tr>
+              <td class="fixed-center">2</td>
+              <td class="fixed-cell">Kasar — Tanah Kering/Hutan</td>
+              <td class="fixed-center">0,65</td>
+              <td class="fixed-center">25°</td>
+              <td><input type="text" data-save="p1_r2_wx" placeholder="... N" /></td>
+              <td><input type="text" data-save="p1_r2_f" placeholder="... N" /></td>
+              <td>
+                <select class="status-select" data-save="p1_r2_st" onchange="styleStatus(this)">
+                  <option value="">-- Pilih --</option>
+                  <option value="Aman">Aman</option>
+                  <option value="Longsor">Longsor</option>
+                </select>
+              </td>
+              <td><input type="text" data-save="p1_r2_a" placeholder="m/s²" /></td>
+              <td><input type="text" data-save="p1_r2_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p1_r2_v" placeholder="m/s" /></td>
+            </tr>
+            <tr>
+              <td class="fixed-center">3</td>
+              <td class="fixed-cell">Kasar — Tanah Kering/Hutan</td>
+              <td class="fixed-center">0,65</td>
+              <td class="fixed-center">35°</td>
+              <td><input type="text" data-save="p1_r3_wx" placeholder="... N" /></td>
+              <td><input type="text" data-save="p1_r3_f" placeholder="... N" /></td>
+              <td>
+                <select class="status-select" data-save="p1_r3_st" onchange="styleStatus(this)">
+                  <option value="">-- Pilih --</option>
+                  <option value="Aman">Aman</option>
+                  <option value="Longsor">Longsor</option>
+                </select>
+              </td>
+              <td><input type="text" data-save="p1_r3_a" placeholder="m/s²" /></td>
+              <td><input type="text" data-save="p1_r3_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p1_r3_v" placeholder="m/s" /></td>
+            </tr>
+            <tr>
+              <td class="fixed-center">4</td>
+              <td class="fixed-cell">Kasar — Tanah Jenuh Hujan</td>
+              <td class="fixed-center">0,30</td>
+              <td class="fixed-center">25°</td>
+              <td><input type="text" data-save="p1_r4_wx" placeholder="... N" /></td>
+              <td><input type="text" data-save="p1_r4_f" placeholder="... N" /></td>
+              <td>
+                <select class="status-select" data-save="p1_r4_st" onchange="styleStatus(this)">
+                  <option value="">-- Pilih --</option>
+                  <option value="Aman">Aman</option>
+                  <option value="Longsor">Longsor</option>
+                </select>
+              </td>
+              <td><input type="text" data-save="p1_r4_a" placeholder="m/s²" /></td>
+              <td><input type="text" data-save="p1_r4_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p1_r4_v" placeholder="m/s" /></td>
+            </tr>
+            <tr>
+              <td class="fixed-center">5</td>
+              <td class="fixed-cell">Kasar — Tanah Jenuh Hujan</td>
+              <td class="fixed-center">0,30</td>
+              <td class="fixed-center">35°</td>
+              <td><input type="text" data-save="p1_r5_wx" placeholder="... N" /></td>
+              <td><input type="text" data-save="p1_r5_f" placeholder="... N" /></td>
+              <td>
+                <select class="status-select" data-save="p1_r5_st" onchange="styleStatus(this)">
+                  <option value="">-- Pilih --</option>
+                  <option value="Aman">Aman</option>
+                  <option value="Longsor">Longsor</option>
+                </select>
+              </td>
+              <td><input type="text" data-save="p1_r5_a" placeholder="m/s²" /></td>
+              <td><input type="text" data-save="p1_r5_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p1_r5_v" placeholder="m/s" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: PERCOBAAN 2 -->
+    <section id="tab2" class="card tab-panel">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Percobaan 2: Pengaruh Massa Material (m) terhadap Potensi Bahaya</h2>
+          <p class="card-subtitle">Amati perubahan nilai Momentum (p) dan Energi Kinetik (Eₖ) saat material menghantam badan jalan.</p>
+        </div>
+        <div class="pill-control">Variabel Kontrol: Tanah Jenuh Hujan (&mu; = 0,30) | &theta; = 35° | s = 40 m | v₀ = 0</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">No</th>
+              <th>Massa Material<br>m (kg)</th>
+              <th>Percepatan<br>a (m/s²)</th>
+              <th>Waktu Tempuh<br>t (s)</th>
+              <th>Kecepatan Akhir<br>vₜ (m/s)</th>
+              <th>Momentum<br>p = m &middot; vₜ (kg&middot;m/s)</th>
+              <th>Energi Kinetik<br>Eₖ = &frac12;mvₜ² (Joule)</th>
+              <th>Kategori Bahaya bagi Kendaraan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fixed-center">1</td>
+              <td class="fixed-center">200 kg</td>
+              <td><input type="text" data-save="p2_r1_a" placeholder="m/s²" /></td>
+              <td><input type="text" data-save="p2_r1_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p2_r1_v" placeholder="m/s" /></td>
+              <td><input type="text" data-save="p2_r1_p" placeholder="kg·m/s" /></td>
+              <td><input type="text" data-save="p2_r1_ek" placeholder="Joule" /></td>
+              <td>
+                <select data-save="p2_r1_lvl">
+                  <option value="">-- Pilih Tingkat --</option>
+                  <option value="Sedang">Sedang (Hambatan Jalan)</option>
+                  <option value="Tinggi">Tinggi (Kerusakan Berat)</option>
+                  <option value="Sangat Ekstrem">Sangat Ekstrem (Fatal)</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="fixed-center">2</td>
+              <td class="fixed-center">600 kg</td>
+              <td><input type="text" data-save="p2_r2_a" placeholder="m/s²" /></td>
+              <td><input type="text" data-save="p2_r2_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p2_r2_v" placeholder="m/s" /></td>
+              <td><input type="text" data-save="p2_r2_p" placeholder="kg·m/s" /></td>
+              <td><input type="text" data-save="p2_r2_ek" placeholder="Joule" /></td>
+              <td>
+                <select data-save="p2_r2_lvl">
+                  <option value="">-- Pilih Tingkat --</option>
+                  <option value="Sedang">Sedang (Hambatan Jalan)</option>
+                  <option value="Tinggi">Tinggi (Kerusakan Berat)</option>
+                  <option value="Sangat Ekstrem">Sangat Ekstrem (Fatal)</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="fixed-center">3</td>
+              <td class="fixed-center">1.000 kg</td>
+              <td><input type="text" data-save="p2_r3_a" placeholder="m/s²" /></td>
+              <td><input type="text" data-save="p2_r3_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p2_r3_v" placeholder="m/s" /></td>
+              <td><input type="text" data-save="p2_r3_p" placeholder="kg·m/s" /></td>
+              <td><input type="text" data-save="p2_r3_ek" placeholder="Joule" /></td>
+              <td>
+                <select data-save="p2_r3_lvl">
+                  <option value="">-- Pilih Tingkat --</option>
+                  <option value="Sedang">Sedang (Hambatan Jalan)</option>
+                  <option value="Tinggi">Tinggi (Kerusakan Berat)</option>
+                  <option value="Sangat Ekstrem">Sangat Ekstrem (Fatal)</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: PERCOBAAN 3 -->
+    <section id="tab3" class="card tab-panel">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Percobaan 3: Rekayasa Gerak Kendaraan & Zona Aman Mitigasi (Jarak s)</h2>
+          <p class="card-subtitle">Tentukan waktu evakuasi (golden time) pengendara saat melintasi jalur rawan longsor Erek-Erek Ijen.</p>
+        </div>
+        <div class="pill-control">Variabel Kontrol: m = 800 kg | &theta; = 40° | &mu; = 0,30 (Jenuh Hujan) | v₀ = 0</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:45px;">No</th>
+              <th>Jarak Material ke Jalan<br>s (m)</th>
+              <th>Waktu Tiba Material<br>t (s)</th>
+              <th>Kecepatan Hantam<br>vₜ (m/s)</th>
+              <th>Bentuk Grafik v &ndash; t</th>
+              <th>Rekomendasi Mitigasi & Rambu Peringatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fixed-center">1</td>
+              <td class="fixed-center">15 m</td>
+              <td><input type="text" data-save="p3_r1_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p3_r1_v" placeholder="m/s" /></td>
+              <td>
+                <select data-save="p3_r1_gr">
+                  <option value="">-- Pilih Grafik --</option>
+                  <option value="Linear Naik (GLBB Dipercepat)">Linear Naik (GLBB Dipercepat)</option>
+                  <option value="Horizontal Datar (GLB)">Horizontal Datar (GLB)</option>
+                </select>
+              </td>
+              <td><input type="text" data-save="p3_r1_rek" style="text-align:left; min-width:220px;" placeholder="Tulis saran mitigasi..." /></td>
+            </tr>
+            <tr>
+              <td class="fixed-center">2</td>
+              <td class="fixed-center">30 m</td>
+              <td><input type="text" data-save="p3_r2_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p3_r2_v" placeholder="m/s" /></td>
+              <td>
+                <select data-save="p3_r2_gr">
+                  <option value="">-- Pilih Grafik --</option>
+                  <option value="Linear Naik (GLBB Dipercepat)">Linear Naik (GLBB Dipercepat)</option>
+                  <option value="Horizontal Datar (GLB)">Horizontal Datar (GLB)</option>
+                </select>
+              </td>
+              <td><input type="text" data-save="p3_r2_rek" style="text-align:left; min-width:220px;" placeholder="Tulis saran mitigasi..." /></td>
+            </tr>
+            <tr>
+              <td class="fixed-center">3</td>
+              <td class="fixed-center">50 m</td>
+              <td><input type="text" data-save="p3_r3_t" placeholder="s" /></td>
+              <td><input type="text" data-save="p3_r3_v" placeholder="m/s" /></td>
+              <td>
+                <select data-save="p3_r3_gr">
+                  <option value="">-- Pilih Grafik --</option>
+                  <option value="Linear Naik (GLBB Dipercepat)">Linear Naik (GLBB Dipercepat)</option>
+                  <option value="Horizontal Datar (GLB)">Horizontal Datar (GLB)</option>
+                </select>
+              </td>
+              <td><input type="text" data-save="p3_r3_rek" style="text-align:left; min-width:220px;" placeholder="Tulis saran mitigasi..." /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: ANALISIS & KESIMPULAN -->
+    <section id="tab4" class="card tab-panel">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Analisis Data & Diskusi Kelompok (Bahan Infografis)</h2>
+          <p class="card-subtitle">Jawablah pertanyaan berikut berdasarkan data percobaan untuk menyusun rancangan infografis mitigasi.</p>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <label for="q1">1. Analisis Syarat Kritis (tan &theta; &gt; &mu;): Pada sudut kemiringan 25° (Percobaan 1 baris 2 dan 4), mengapa lereng yang semula Aman saat tanah kering berubah menjadi Longsor ketika tanah jenuh air hujan? Buktikan dengan perbandingan nilai tan 25° dan &mu;!</label>
+        <textarea id="q1" data-save="q1" placeholder="Tuliskan penjelasan fisis dan perhitungan kelompok Anda di sini..."></textarea>
+      </div>
+
+      <div class="question-box">
+        <label for="q2">2. Analisis Massa vs Potensi Bahaya: Apakah perubahan massa (200 kg hingga 1.000 kg) memengaruhi percepatan (a) dan kecepatan tiba (vₜ)? Mengapa material bermassa besar jauh lebih berbahaya bagi kendaraan di jalur Erek-Erek Ijen? Jelaskan kaitannya dengan Momentum (p) dan Energi Kinetik (Eₖ)!</label>
+        <textarea id="q2" data-save="q2" placeholder="Tuliskan analisis kelompok Anda di sini..."></textarea>
+      </div>
+
+      <div class="question-box">
+        <label for="q3">3. Rekayasa Mitigasi Kendaraan: Sebuah mobil melaju konstan v = 10 m/s (36 km/jam) dan berjarak 40 m sebelum titik jatuhan longsor (jarak longsor s = 30 m sesuai Percobaan 3 baris 2). Apakah mobil tersebut sempat melintas aman sebelum material longsor tiba, atau harus berhenti? Tunjukkan perhitungannya!</label>
+        <textarea id="q3" data-save="q3" placeholder="Tuliskan langkah perhitungan waktu tempuh mobil vs waktu tiba longsor..."></textarea>
+      </div>
+
+      <div class="question-box" style="border-left-color: var(--success);">
+        <label for="kesimpulan">4. Kesimpulan & Poin Utama Infografis Mitigasi Bencana Jalur Erek-Erek Ijen:</label>
+        <textarea id="kesimpulan" data-save="kesimpulan" placeholder="Rumuskan kesimpulan percobaan dan pesan utama mitigasi yang akan dimuat dalam infografis..."></textarea>
+      </div>
+    </section>
+
+    <!-- Footer Progress & Export -->
+    <div class="submit-panel no-print">
+      <div class="progress-info">
+        <div>Kelengkapan Pengisian Lembar Kerja: <strong id="progress-text">0%</strong></div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar"></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-success" onclick="exportToCSV()">📊 Unduh Rekap CSV/Excel</button>
+        <button class="btn btn-primary" onclick="window.print()">📄 Simpan Laporan PDF (Siap Kumpul)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'elkpd_longsor_ijen_v1';
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function styleStatus(selectEl) {
+      selectEl.classList.remove('aman', 'longsor');
+      if (selectEl.value === 'Aman') selectEl.classList.add('aman');
+      if (selectEl.value === 'Longsor') selectEl.classList.add('longsor');
+    }
+
+    function saveData() {
+      const data = {};
+      document.querySelectorAll('[data-save]').forEach(el => {
+        data[el.getAttribute('data-save')] = el.value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      const now = new Date();
+      document.getElementById('save-status').textContent =
+        `Status: Tersimpan (${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')})`;
+      updateProgress();
+    }
+
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        updateProgress();
+        return;
+      }
+      try {
+        const data = JSON.parse(raw);
+        document.querySelectorAll('[data-save]').forEach(el => {
+          const key = el.getAttribute('data-save');
+          if (data[key] !== undefined) {
+            el.value = data[key];
+            if (el.classList.contains('status-select')) styleStatus(el);
+          }
+        });
+      } catch (e) {
+        console.error(e);
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const fields = document.querySelectorAll('[data-save]');
+      let filled = 0;
+      fields.forEach(el => {
+        if (el.value && el.value.trim() !== '') filled++;
+      });
+      const pct = Math.round((filled / fields.length) * 100);
+      document.getElementById('progress-text').textContent = `${pct}% (${filled}/${fields.length} kolom terisi)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function resetForm() {
+      if (!confirm('Apakah Anda yakin ingin menghapus semua isian pada lembar kerja ini?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll('[data-save]').forEach(el => {
+        el.value = '';
+        if (el.classList.contains('status-select')) styleStatus(el);
+      });
+      updateProgress();
+    }
+
+    function exportToCSV() {
+      const getVal = key => {
+        const el = document.querySelector(`[data-save="${key}"]`);
+        return el ? `"${(el.value || '').replace(/"/g, '""')}"` : '""';
+      };
+
+      const rows = [
+        ['LEMBAR PENGAMATAN DIGITAL - E-LKPD MITIGASI LONGSOR JALUR EREK-EREK IJEN'],
+        ['Kelompok', getVal('kelompok'), 'Kelas', getVal('kelas')],
+        ['Ketua', getVal('anggota1'), 'Anggota', getVal('anggota2')],
+        [],
+        ['PERCOBAAN 1: PENGARUH SUDUT & PERMUKAAN (m=500kg, s=30m, v0=0)'],
+        ['No', 'Permukaan', 'Mu', 'Sudut', 'wx (N)', 'fmaks (N)', 'Status', 'a (m/s2)', 't (s)', 'vt (m/s)'],
+        ['1', 'Licin', '0.00', '30', getVal('p1_r1_wx'), getVal('p1_r1_f'), getVal('p1_r1_st'), getVal('p1_r1_a'), getVal('p1_r1_t'), getVal('p1_r1_v')],
+        ['2', 'Kasar - Kering', '0.65', '25', getVal('p1_r2_wx'), getVal('p1_r2_f'), getVal('p1_r2_st'), getVal('p1_r2_a'), getVal('p1_r2_t'), getVal('p1_r2_v')],
+        ['3', 'Kasar - Kering', '0.65', '35', getVal('p1_r3_wx'), getVal('p1_r3_f'), getVal('p1_r3_st'), getVal('p1_r3_a'), getVal('p1_r3_t'), getVal('p1_r3_v')],
+        ['4', 'Kasar - Jenuh Hujan', '0.30', '25', getVal('p1_r4_wx'), getVal('p1_r4_f'), getVal('p1_r4_st'), getVal('p1_r4_a'), getVal('p1_r4_t'), getVal('p1_r4_v')],
+        ['5', 'Kasar - Jenuh Hujan', '0.30', '35', getVal('p1_r5_wx'), getVal('p1_r5_f'), getVal('p1_r5_st'), getVal('p1_r5_a'), getVal('p1_r5_t'), getVal('p1_r5_v')],
+        [],
+        ['PERCOBAAN 2: PENGARUH MASSA (mu=0.30, sudut=35, s=40m, v0=0)'],
+        ['No', 'Massa (kg)', 'a (m/s2)', 't (s)', 'vt (m/s)', 'Momentum p (kg.m/s)', 'Energi Kinetik Ek (J)', 'Kategori Bahaya'],
+        ['1', '200', getVal('p2_r1_a'), getVal('p2_r1_t'), getVal('p2_r1_v'), getVal('p2_r1_p'), getVal('p2_r1_ek'), getVal('p2_r1_lvl')],
+        ['2', '600', getVal('p2_r2_a'), getVal('p2_r2_t'), getVal('p2_r2_v'), getVal('p2_r2_p'), getVal('p2_r2_ek'), getVal('p2_r2_lvl')],
+        ['3', '1000', getVal('p2_r3_a'), getVal('p2_r3_t'), getVal('p2_r3_v'), getVal('p2_r3_p'), getVal('p2_r3_ek'), getVal('p2_r3_lvl')],
+        [],
+        ['PERCOBAAN 3: REKAYASA JARAK & MITIGASI (m=800kg, sudut=40, mu=0.30, v0=0)'],
+        ['No', 'Jarak s (m)', 't (s)', 'vt (m/s)', 'Bentuk Grafik v-t', 'Rekomendasi Mitigasi'],
+        ['1', '15', getVal('p3_r1_t'), getVal('p3_r1_v'), getVal('p3_r1_gr'), getVal('p3_r1_rek')],
+        ['2', '30', getVal('p3_r2_t'), getVal('p3_r2_v'), getVal('p3_r2_gr'), getVal('p3_r2_rek')],
+        ['3', '50', getVal('p3_r3_t'), getVal('p3_r3_v'), getVal('p3_r3_gr'), getVal('p3_r3_rek')],
+        [],
+        ['ANALISIS & KESIMPULAN'],
+        ['Jawaban 1 (Syarat Kritis)', getVal('q1')],
+        ['Jawaban 2 (Massa & Bahaya)', getVal('q2')],
+        ['Jawaban 3 (Rekayasa Kendaraan)', getVal('q3')],
+        ['Kesimpulan Infografis', getVal('kesimpulan')]
+      ];
+
+      const csvContent = '﻿' + rows.map(r => r.join(',')).join('
+');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const kel = (document.getElementById('kelompok').value || 'Kelompok').replace(/[^a-zA-Z0-9_-]/g, '_');
+      a.href = url;
+      a.download = `Laporan_Percobaan_Longsor_${kel}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.querySelectorAll('[data-save]').forEach(el => {
+      el.addEventListener('input', saveData);
+      el.addEventListener('change', saveData);
+    });
+
+    window.addEventListener('DOMContentLoaded', loadData);
+  </script>
+</body>
+</html>
