@@ -117,12 +117,11 @@
     }
     .btn-outline:hover { background: rgba(255,255,255,0.22); }
 
-    .btn-danger-outline {
-      background: #fff;
-      color: var(--danger);
-      border: 1px solid #fecaca;
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
     }
-    .btn-danger-outline:hover { background: var(--danger-soft); }
+    .btn-secondary:hover { background: #cbd5e1; }
 
     /* Container */
     .container {
@@ -254,6 +253,18 @@
     }
     .tab-panel.active {
       display: block;
+    }
+
+    /* Card Bottom Navigation */
+    .card-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Responsive Table */
@@ -414,7 +425,7 @@
         print-color-adjust: exact;
         padding: 14px;
       }
-      .header-actions, .autosave-bar, .tabs, .submit-panel, .no-print {
+      .header-actions, .autosave-bar, .tabs, .submit-panel, .card-nav, .no-print {
         display: none !important;
       }
       .tab-panel {
@@ -456,9 +467,9 @@
         <p>Isi data berdasarkan hasil simulasi pada Virtual Lab Hukum Newton pada Bidang Miring</p>
       </div>
       <div class="header-actions no-print">
-        <button class="btn btn-success" onclick="exportToCSV()">📊 Unduh Excel/CSV</button>
-        <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
-        <button class="btn btn-outline" onclick="resetForm()">↺ Reset Isian</button>
+        <button type="button" class="btn btn-success" onclick="exportToCSV()">📊 Unduh Excel/CSV</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <button type="button" class="btn btn-outline" onclick="resetForm()">↺ Reset Isian</button>
       </div>
     </div>
   </header>
@@ -498,11 +509,11 @@
     </section>
 
     <!-- Tab Navigasi -->
-    <div class="tabs no-print">
-      <button class="tab-btn active" onclick="switchTab('tab1', this)">1. Tabel Percobaan 1 (Sudut & Permukaan)</button>
-      <button class="tab-btn" onclick="switchTab('tab2', this)">2. Tabel Percobaan 2 (Massa & Bahaya)</button>
-      <button class="tab-btn" onclick="switchTab('tab3', this)">3. Tabel Percobaan 3 (Jarak & Mitigasi)</button>
-      <button class="tab-btn" onclick="switchTab('tab4', this)">4. Analisis & Kesimpulan</button>
+    <div class="tabs no-print" id="top-tabs">
+      <button type="button" class="tab-btn active" data-target="tab1" onclick="switchTab('tab1')">1. Tabel Percobaan 1 (Sudut & Permukaan)</button>
+      <button type="button" class="tab-btn" data-target="tab2" onclick="switchTab('tab2')">2. Tabel Percobaan 2 (Massa & Bahaya)</button>
+      <button type="button" class="tab-btn" data-target="tab3" onclick="switchTab('tab3')">3. Tabel Percobaan 3 (Jarak & Mitigasi)</button>
+      <button type="button" class="tab-btn" data-target="tab4" onclick="switchTab('tab4')">4. Analisis & Kesimpulan</button>
     </div>
 
     <!-- TAB 1: PERCOBAAN 1 -->
@@ -625,6 +636,11 @@
           </tbody>
         </table>
       </div>
+
+      <div class="card-nav no-print">
+        <span></span>
+        <button type="button" class="btn btn-primary" onclick="switchTab('tab2', true)">Lanjut ke Percobaan 2 &rarr;</button>
+      </div>
     </section>
 
     <!-- TAB 2: PERCOBAAN 2 -->
@@ -706,6 +722,11 @@
           </tbody>
         </table>
       </div>
+
+      <div class="card-nav no-print">
+        <button type="button" class="btn btn-secondary" onclick="switchTab('tab1', true)">&larr; Kembali ke Percobaan 1</button>
+        <button type="button" class="btn btn-primary" onclick="switchTab('tab3', true)">Lanjut ke Percobaan 3 &rarr;</button>
+      </div>
     </section>
 
     <!-- TAB 3: PERCOBAAN 3 -->
@@ -776,6 +797,11 @@
           </tbody>
         </table>
       </div>
+
+      <div class="card-nav no-print">
+        <button type="button" class="btn btn-secondary" onclick="switchTab('tab2', true)">&larr; Kembali ke Percobaan 2</button>
+        <button type="button" class="btn btn-primary" onclick="switchTab('tab4', true)">Lanjut ke Analisis & Kesimpulan &rarr;</button>
+      </div>
     </section>
 
     <!-- TAB 4: ANALISIS & KESIMPULAN -->
@@ -806,6 +832,11 @@
         <label for="kesimpulan">4. Kesimpulan & Poin Utama Infografis Mitigasi Bencana Jalur Erek-Erek Ijen:</label>
         <textarea id="kesimpulan" data-save="kesimpulan" placeholder="Rumuskan kesimpulan percobaan dan pesan utama mitigasi yang akan dimuat dalam infografis..."></textarea>
       </div>
+
+      <div class="card-nav no-print">
+        <button type="button" class="btn btn-secondary" onclick="switchTab('tab3', true)">&larr; Kembali ke Percobaan 3</button>
+        <span style="font-size:0.85rem; color:var(--success); font-weight:600;">✓ Semua bagian selesai! Unduh laporan di bawah ini.</span>
+      </div>
     </section>
 
     <!-- Footer Progress & Export -->
@@ -817,20 +848,33 @@
         </div>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn btn-success" onclick="exportToCSV()">📊 Unduh Rekap CSV/Excel</button>
-        <button class="btn btn-primary" onclick="window.print()">📄 Simpan Laporan PDF (Siap Kumpul)</button>
+        <button type="button" class="btn btn-success" onclick="exportToCSV()">📊 Unduh Rekap CSV/Excel</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">📄 Simpan Laporan PDF (Siap Kumpul)</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'elkpd_longsor_ijen_v1';
+    const STORAGE_KEY = 'elkpd_longsor_ijen_v2';
 
-    function switchTab(tabId, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
+    function switchTab(tabId, scrollToTop) {
+      document.querySelectorAll('.tab-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(b) {
+        b.classList.remove('active');
+        if (b.getAttribute('data-target') === tabId) {
+          b.classList.add('active');
+        }
+      });
+      var targetPanel = document.getElementById(tabId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+      if (scrollToTop) {
+        var tabBar = document.getElementById('top-tabs');
+        if (tabBar) tabBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function styleStatus(selectEl) {
@@ -840,27 +884,33 @@
     }
 
     function saveData() {
-      const data = {};
-      document.querySelectorAll('[data-save]').forEach(el => {
+      var data = {};
+      document.querySelectorAll('[data-save]').forEach(function(el) {
         data[el.getAttribute('data-save')] = el.value;
       });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      const now = new Date();
-      document.getElementById('save-status').textContent =
-        `Status: Tersimpan (${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')})`;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, '0');
+      var mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('save-status').textContent = 'Status: Tersimpan (' + hh + ':' + mm + ')';
       updateProgress();
     }
 
     function loadData() {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      var raw = null;
+      try {
+        raw = localStorage.getItem(STORAGE_KEY);
+      } catch (e) {}
       if (!raw) {
         updateProgress();
         return;
       }
       try {
-        const data = JSON.parse(raw);
-        document.querySelectorAll('[data-save]').forEach(el => {
-          const key = el.getAttribute('data-save');
+        var data = JSON.parse(raw);
+        document.querySelectorAll('[data-save]').forEach(function(el) {
+          var key = el.getAttribute('data-save');
           if (data[key] !== undefined) {
             el.value = data[key];
             if (el.classList.contains('status-select')) styleStatus(el);
@@ -873,20 +923,22 @@
     }
 
     function updateProgress() {
-      const fields = document.querySelectorAll('[data-save]');
-      let filled = 0;
-      fields.forEach(el => {
+      var fields = document.querySelectorAll('[data-save]');
+      var filled = 0;
+      fields.forEach(function(el) {
         if (el.value && el.value.trim() !== '') filled++;
       });
-      const pct = Math.round((filled / fields.length) * 100);
-      document.getElementById('progress-text').textContent = `${pct}% (${filled}/${fields.length} kolom terisi)`;
-      document.getElementById('progress-bar').style.width = `${pct}%`;
+      var pct = Math.round((filled / fields.length) * 100);
+      document.getElementById('progress-text').textContent = pct + '% (' + filled + '/' + fields.length + ' kolom terisi)';
+      document.getElementById('progress-bar').style.width = pct + '%';
     }
 
     function resetForm() {
       if (!confirm('Apakah Anda yakin ingin menghapus semua isian pada lembar kerja ini?')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      document.querySelectorAll('[data-save]').forEach(el => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      document.querySelectorAll('[data-save]').forEach(function(el) {
         el.value = '';
         if (el.classList.contains('status-select')) styleStatus(el);
       });
@@ -894,12 +946,13 @@
     }
 
     function exportToCSV() {
-      const getVal = key => {
-        const el = document.querySelector(`[data-save="${key}"]`);
-        return el ? `"${(el.value || '').replace(/"/g, '""')}"` : '""';
-      };
+      function getVal(key) {
+        var el = document.querySelector('[data-save="' + key + '"]');
+        var val = el ? (el.value || '') : '';
+        return '"' + val.replace(/"/g, '""') + '"';
+      }
 
-      const rows = [
+      var rows = [
         ['LEMBAR PENGAMATAN DIGITAL - E-LKPD MITIGASI LONGSOR JALUR EREK-EREK IJEN'],
         ['Kelompok', getVal('kelompok'), 'Kelas', getVal('kelas')],
         ['Ketua', getVal('anggota1'), 'Anggota', getVal('anggota2')],
@@ -931,19 +984,21 @@
         ['Kesimpulan Infografis', getVal('kesimpulan')]
       ];
 
-      const csvContent = '﻿' + rows.map(r => r.join(',')).join('
-');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const kel = (document.getElementById('kelompok').value || 'Kelompok').replace(/[^a-zA-Z0-9_-]/g, '_');
+      var csvLines = rows.map(function(r) { return r.join(','); });
+      var csvContent = '\uFEFF' + csvLines.join('\n');
+      var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var kel = (document.getElementById('kelompok').value || 'Kelompok').replace(/[^a-zA-Z0-9_-]/g, '_');
       a.href = url;
-      a.download = `Laporan_Percobaan_Longsor_${kel}.csv`;
+      a.download = 'Laporan_Percobaan_Longsor_' + kel + '.csv';
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
-    document.querySelectorAll('[data-save]').forEach(el => {
+    document.querySelectorAll('[data-save]').forEach(function(el) {
       el.addEventListener('input', saveData);
       el.addEventListener('change', saveData);
     });
